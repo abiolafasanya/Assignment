@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Media Showcase Solution</title>
+    
+    <style>
+        /* Define Colors and Typography */
+        :root {
+            --primary-bg: #1e293b;    /* Slate 800 */
+            --secondary-bg: #334155;  /* Slate 700 */
+            --accent-text: #fcd34d;   /* Amber 300 */
+            --light-text: #f8fafc;    /* Slate 50 */
+            --card-border: #475569;   /* Slate 600 */
+            --shadow-color-ambient: rgba(0, 0, 0, 0.4);
+            --shadow-color-accent: rgba(6, 182, 212, 0.3); /* Cyan for hover */
+        }
+
+        /* Configure the "Inter" font and set base styles */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-bg);
+            color: var(--light-text);
+            padding: 1rem; /* p-4 */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+
+        /* Responsive Container Styling (w-full max-w-4xl) */
+        .container {
+            width: 100%;
+            max-width: 64rem; /* Equivalent to max-w-4xl */
+        }
+        
+        /* Header Styling */
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem; /* mb-10 */
+        }
+
+        header h1 {
+            font-size: 2.25rem; /* text-4xl */
+            font-weight: 800; /* font-extrabold */
+            color: var(--accent-text);
+            margin-bottom: 0.5rem; /* mb-2 */
+        }
+        
+        header p {
+            font-size: 1.25rem; /* text-xl */
+            color: #94a3b8; /* Approximate slate-400 */
+        }
+
+        /* Main Layout Spacing (space-y-8) */
+        main {
+            padding-top: 0;
+            padding-bottom: 0;
+            margin-bottom: 2rem;
+        }
+
+        main > div:not(:last-child) {
+            margin-bottom: 2rem; /* space-y-8 approximation */
+        }
+
+        /* Card Styling (bg-secondary-bg, p-6, rounded-xl, shadow-2xl, border) */
+        .card {
+            background-color: var(--secondary-bg);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 25px 50px -12px var(--shadow-color-ambient);
+            border: 1px solid var(--card-border);
+            transition: all 0.3s ease-in-out;
+        }
+
+        .card:hover {
+            /* hover:shadow-amber-500/30 or hover:shadow-cyan-500/30 */
+            box-shadow: 0 10px 15px -3px var(--shadow-color-accent), 0 4px 6px -2px var(--shadow-color-accent);
+        }
+
+        .card h2 {
+            font-size: 1.875rem; /* text-3xl */
+            font-weight: bold;
+            margin-bottom: 1rem; /* mb-4 */
+        }
+
+        .card p {
+            color: #cbd5e1; /* Approximate slate-300 */
+            margin-bottom: 1.5rem; /* mb-6 */
+        }
+
+        /* Image Styling (w-full, rounded-lg, shadow-xl) */
+        .card img {
+            width: 100%;
+            height: auto;
+            border-radius: 0.5rem;
+            box-shadow: 0 20px 25px -5px var(--shadow-color-ambient), 0 8px 10px -6px var(--shadow-color-ambient);
+        }
+
+        /* Audio Player Styling (w-full, rounded-lg, shadow-inner, p-2) */
+        .audio-player {
+            width: 100%;
+            border-radius: 0.5rem;
+            box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.6);
+            background-color: var(--secondary-bg);
+            padding: 0.5rem;
+        }
+
+        /* Custom styling for the video container to enforce responsive aspect ratio */
+        .video-responsive {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            width: 100%;
+            border-radius: 0.75rem;
+        }
+        .video-responsive video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .note {
+            margin-top: 1rem;
+            font-size: 0.875rem; /* text-sm */
+            color: #64748b; /* Approximate slate-500 */
+            font-style: italic;
+        }
+
+        /* Media Query for Desktop (md:p-8) */
+        @media (min-width: 768px) {
+            body {
+                padding: 2rem; /* md:p-8 */
+            }
+        }
+    </style>
+</head>
+<body class="bg-primary-bg text-light-text">
+
+    <!-- Header Section -->
+    <header class="container">
+        <h1>The Digital Media Showcase</h1>
+        <p>A demonstration of responsive HTML5 `<video>`, `<audio>`, and `<img>` elements.</p>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="container space-y-8">
+
+        <!-- Image Showcase Card -->
+        <div class="card">
+            <h2>Styled Image Example</h2>
+            <p>
+                Even static images need proper styling and context. Here, the image is responsive, has rounded corners, and includes alternative text for accessibility.
+            </p>
+
+            <img
+                src="https://images.pexels.com/photos/1769399/pexels-photo-1769399.jpeg?auto=compress&cs=tinysrgb&w=640"
+                alt="A scenic view of a mountain landscape with fog and pine trees."
+                onerror="this.onerror=null; this.src='https://placehold.co/640x480/2563eb/ffffff?text=Image+Load+Error';"
+            >
+        </div>
+
+
+        <!-- Video Player Card -->
+        <div class="card">
+            <h2>Featured Video Content</h2>
+            <p>
+                This section showcases a visually engaging video player. It uses a **responsive aspect ratio** technique to scale correctly, and includes the required `controls`, `loop`, and a static `poster` image.
+            </p>
+
+            <!-- Responsive Video Container -->
+            <div class="video-responsive">
+                <!-- Using a royalty-free video source (Big Buck Bunny teaser) -->
+                <video controls loop poster="https://placehold.co/1280x720/545454/ffffff?text=Video+Poster">
+                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                    <source src="https://www.w3schools.com/html/mov_bbb.ogg" type="video/ogg">
+                    <!-- Fallback content (Accessibility Requirement) -->
+                    <p style="text-align: center; padding: 1rem; color: #f87171; background-color: rgba(185, 28, 28, 0.5);">
+                        Your browser does not support the video tag. Please update your browser to view this content.
+                    </p>
+                </video>
+            </div>
+        </div>
+
+        <!-- Audio Player Card -->
+        <div class="card">
+            <h2>Background Audio Track</h2>
+            <p>
+                Here is an example of an HTML5 audio player. It includes the necessary controls for playback, and is set to **autoplay (muted)** upon page load, adhering to modern browser restrictions.
+            </p>
+
+            <!-- Audio Player -->
+            <audio controls muted autoplay class="audio-player">
+                <!-- Using a royalty-free audio source -->
+                <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mp3">
+                <source src="https://www.w3schools.com/html/horse.ogg" type="audio/ogg">
+                <!-- Fallback content (Accessibility Requirement) -->
+                <p style="color: #f87171; background-color: rgba(185, 28, 28, 0.5); padding: 0.5rem; margin-top: 0.5rem;">
+                    Your browser does not support the audio element.
+                </p>
+            </audio>
+
+            <div class="note">
+                (Note: Autoplay is muted for playback to start automatically.)
+            </div>
+        </div>
+
+    </main>
+</body>
+</html>
